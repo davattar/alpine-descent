@@ -1,5 +1,8 @@
 # Alpine Descent 3D
 
+**Jouer en ligne :** https://davattar.github.io/alpine-descent/  
+**Portail Resume :** https://davattar.github.io/resume/
+
 Jeu de descente alpine 3D en **Ski** et **Snowboard** développé avec **Three.js**, **TypeScript** et **Vite**, jouable au clavier (AZERTY), à la manette physique (Gamepad API) et avec un **iPhone comme manette sans fil** (mode horizontal tactile + gyroscope).
 
 ## Fonctionnalités
