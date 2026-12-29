@@ -1,0 +1,410 @@
+:root {
+  --bg: #0b1220;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #f4f8ff;
+  --muted: rgba(226, 236, 248, 0.68);
+  --accent: #ef5a35;
+  --accent-glow: rgba(239, 90, 53, 0.42);
+  --blue: #4ea8de;
+  --green: #3ddc97;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #172740 0%, var(--bg) 72%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#controller-root {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  gap: 8px;
+}
+
+/* Forced horizontal rotation for iPhones with Portrait Orientation Lock enabled */
+#controller-root.force-landscape {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+  padding: 10px max(16px, env(safe-area-inset-bottom)) 10px max(16px, env(safe-area-inset-top));
+}
+
+/* Slim single-row top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a98ab;
+}
+
+.status-dot.connected {
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(61, 220, 151, 0.75);
+}
+
+.quick-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.mini-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.mini-btn:active,
+.mini-btn.active {
+  background: #f4f8ff;
+  color: #0b1220;
+}
+
+.mini-btn.primary {
+  background: rgba(78, 168, 222, 0.24);
+  border-color: rgba(78, 168, 222, 0.55);
+  color: #dff2ff;
+}
+
+.mini-btn.rotate-btn {
+  display: none;
+}
+
+/* Portrait rotate hint bar (hidden in landscape & forced horizontal) */
+.rotate-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(78, 168, 222, 0.14);
+  border: 1px solid rgba(78, 168, 222, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+  color: #dcefff;
+  flex-shrink: 0;
+}
+
+/* 3-Column Landscape Cockpit */
+.cockpit {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.18fr 0.76fr 1.18fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.steer-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-height: 0;
+}
+
+.center-console {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  min-height: 0;
+}
+
+/* Artificial Horizon Tilt Gauge */
+.horizon-dial {
+  position: relative;
+  width: min(132px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(78, 168, 222, 0.22), rgba(11, 18, 32, 0.85));
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.horizon-line {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 0 10px rgba(78, 168, 222, 0.85);
+  transition: background 0.08s ease;
+}
+
+.horizon-line.brake {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.horizon-line.schuss {
+  background: #6ee7b7;
+  box-shadow: 0 0 10px rgba(110, 231, 183, 0.8);
+}
+
+.horizon-reticle {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  z-index: 2;
+}
+
+.gyro-banner {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.25;
+  max-width: 150px;
+}
+
+.gyro-banner.warn {
+  color: #ffb673;
+}
+
+.telemetry-vals {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e6f0fc;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.recenter-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.recenter-btn:active {
+  background: #f4f8ff;
+  color: #0b1220;
+}
+
+/* Right thumb deck */
+.action-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1.15fr;
+  gap: 8px;
+  min-height: 0;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  touch-action: none;
+  transition: transform 0.06s ease, background 0.08s ease, opacity 0.15s ease;
+}
+
+.ctrl-btn .sub {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.ctrl-btn.pressed {
+  transform: scale(0.97);
+  background: var(--surface-strong);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.ctrl-btn.steer {
+  font-size: 30px;
+}
+
+#controller-root.gyro-active .ctrl-btn.steer {
+  opacity: 0.56;
+}
+
+#controller-root.gyro-active .ctrl-btn.steer.pressed {
+  opacity: 1;
+}
+
+.ctrl-btn.schuss.pressed {
+  background: rgba(78, 168, 222, 0.36);
+  border-color: var(--blue);
+}
+
+.ctrl-btn.brake.pressed {
+  background: rgba(239, 90, 53, 0.36);
+  border-color: var(--accent);
+}
+
+.ctrl-btn.jump {
+  grid-column: span 2;
+  background: rgba(239, 90, 53, 0.9);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px var(--accent-glow);
+  font-size: 18px;
+}
+
+.ctrl-btn.jump .sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ctrl-btn.jump.pressed {
+  background: #ff6e48;
+}
+
+/* Portrait layout (when phone is held vertically and not forced horizontal) */
+@media (orientation: portrait) {
+  #controller-root:not(.force-landscape) .rotate-hint {
+    display: flex;
+  }
+
+  #controller-root:not(.force-landscape) .mini-btn.rotate-btn {
+    display: inline-flex;
+  }
+
+  #controller-root:not(.force-landscape) .cockpit {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr 1.12fr;
+  }
+
+  #controller-root:not(.force-landscape) .center-console {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+
+  #controller-root:not(.force-landscape) .horizon-dial {
+    width: 68px;
+    flex-shrink: 0;
+  }
+
+  #controller-root:not(.force-landscape) .topbar {
+    flex-wrap: wrap;
+  }
+}
+
+/* Extra-compact height tuning for smaller iPhones (e.g. SE 667x375) */
+@media (max-height: 410px) and (orientation: landscape) {
+  .horizon-dial {
+    width: 96px;
+  }
+  .gyro-banner {
+    display: none;
+  }
+  .ctrl-btn {
+    border-radius: 15px;
+    font-size: 14px;
+  }
+  .ctrl-btn.steer {
+    font-size: 26px;
+  }
+}
+
+#controller-root.force-landscape .horizon-dial {
+  width: 98px;
+}
+#controller-root.force-landscape .gyro-banner {
+  font-size: 10px;
+}
+#controller-root.force-landscape .mini-btn.rotate-btn {
+  display: inline-flex;
+}
